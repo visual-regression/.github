@@ -6,7 +6,7 @@
 
 <h1 align="center">visual-regression</h1>
 
-<p align="center">Visual regression tools that can read each other's results.</p>
+<p align="center">Bringing visual regression tools together.</p>
 
 ## Mission
 
