@@ -12,10 +12,11 @@
 
 Every visual regression tool captures, compares, and reports screenshots in its own format, so a run from one tool can't be read by another. We want the tools to share their results.
 
-We run [visual-regression.dev](https://visual-regression.dev), a vendor-neutral site for learning visual regression testing and comparing the tools. We also maintain a shared run manifest format and two packages built on it:
+We run [visual-regression.dev](https://visual-regression.dev), a vendor-neutral site for learning visual regression testing and comparing the tools. We also maintain a shared run manifest format and three packages built on it:
 
-- [`visual-regression-manifest`](https://github.com/visual-regression/visual-regression/tree/main/packages/visual-regression-manifest) holds the manifest format (JSON Schema, TypeScript types, reader, writer, and merger) and converters from other tools' output.
+- [`visual-regression-manifest`](https://github.com/visual-regression/visual-regression/tree/main/packages/visual-regression-manifest) holds the manifest format (JSON Schema, TypeScript types, reader, writer, and merger). It converts the output of tools that write no manifest of their own (Playwright, Vitest, jest-image-snapshot, BackstopJS and others) to a manifest, and exports a manifest to CTRF, Allure results and JUnit XML.
 - [`visual-regression-viewer`](https://github.com/visual-regression/visual-regression/tree/main/packages/visual-regression-viewer) reads the manifests of a run, then serves a review page for it or writes the page to a folder.
+- [`visual-regression-compare`](https://github.com/visual-regression/visual-regression/tree/main/packages/visual-regression-compare) compares folders of screenshots with their baselines and writes the manifest. It runs from the command line or inside a test-runner adapter.
 
 ## How to help
 
